@@ -18,6 +18,7 @@ public class ProductServiceImpl extends ServiceImpl<ProductMapper, Product> impl
 
     @Override
     public Product getProductsById(Integer productId) {
+        System.out.println("hello");
         return this.getById(productId);
     }
 }

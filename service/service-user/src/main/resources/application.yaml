@@ -1,9 +1,19 @@
 spring:
   application:
-    name: server-user
+    name: service-user
   cloud:
     nacos:
-      server-addr: 10.12.41.204:8848
+      # 服务发现配置
+      discovery:
+        server-addr: 10.12.10.59:8848
+        namespace: public
+      # 配置中心配置
+      config:
+        server-addr: 10.12.10.59:8848
+        file-extension: yaml
+        namespace: public
+  config:
+    import: nacos:service-user.yaml
   datasource:
     username: root
     password: "root"
