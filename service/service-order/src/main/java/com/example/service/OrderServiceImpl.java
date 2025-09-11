@@ -1,8 +1,11 @@
 package com.example.service;
 
 import com.example.entity.Order;
+import com.example.feign.ProductFeignClient;
+import com.example.feign.UserFeignClient;
 import com.example.mapper.OrderMapper;
 import com.example.order.dto.OrderDTO;
+import com.example.product.dto.ProductDTO;
 import com.example.product.entity.Product;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 
@@ -36,10 +39,14 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, Order> implements
     RestTemplate restTemplate;
     @Autowired
     LoadBalancerClient loadBalancerClient;
+    @Autowired
+    private ProductFeignClient productFeignClient;
+    @Autowired
+    private UserFeignClient userFeignClient;
     @Override
     public OrderDTO create(Integer userId, Integer productId) {
-        Product product = getProductFromRemote(productId);
-        User user = getUserFromRemote(userId);
+        Product product = productFeignClient.getProductDTOById(productId);
+        User user = userFeignClient.getUserById(userId);
 
         Order order = new Order();
         // 总金额=价格*数量
@@ -63,17 +70,21 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, Order> implements
     }
 
     //远程调用获取商品信息
-    public Product getProductFromRemote(Integer productId) {
-        String url = "http://service-product/product/"+productId;
-        //2、给远程发送请求
-        Product product = restTemplate.getForObject(url, Product.class);
-        return product;
-    }
+//    public Product getProductFromRemote(Integer productId) {
+//        String url = "http://service-product/product/"+productId;
+////        List<ServiceInstance> instances = discoveryClient.getInstances("service-product");
+////        ServiceInstance instance = instances.get(0);
+////        String url = "http://"+instance.getHost()+":"+instance.getPort()+"/product/"+productId;
+////        Product product = restTemplate.getForObject(url, Product.class);
+//        return product;
+//    }
 
-    public User getUserFromRemote(Integer userId) {
-        String url = "http://service-user/user/"+userId;
-        //2、给远程发送请求
-        User User = restTemplate.getForObject(url, User.class);
-        return User;
-    }
+//    public User getUserFromRemote(Integer userId) {
+//        String url = "http://service-user/user/"+userId;
+////        List<ServiceInstance> instances = discoveryClient.getInstances("service-user");
+////        ServiceInstance instance = instances.get(0);
+////        String url = "http://"+instance.getHost()+":"+instance.getPort()+"/user/"+userId;
+////        User User = restTemplate.getForObject(url, User.class);
+//        return User;
+//    }
 }

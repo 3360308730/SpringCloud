@@ -11,4 +11,5 @@ import org.springframework.stereotype.Component;
 public class OrderYaml {
     private String timeout;
     private String autoConfirm;
+    private String dbUrl;
 }

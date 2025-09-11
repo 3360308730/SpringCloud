@@ -5,11 +5,11 @@ spring:
     nacos:
       # 服务发现配置
       discovery:
-        server-addr: 10.12.10.59:8848
+        server-addr: 10.12.253.123:8848
         namespace: public
       # 配置中心配置
       config:
-        server-addr: 10.12.10.59:8848
+        server-addr: 10.12.253.123:8848
         file-extension: yaml
         namespace: public
   config:

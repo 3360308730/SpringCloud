@@ -1,6 +1,7 @@
 package com.example.controller;
 
 
+import com.example.feign.ProductFeignClient;
 import com.example.order.dto.OrderDTO;
 import com.example.service.IOrderService;
 import com.example.yaml.OrderYaml;
@@ -26,6 +27,7 @@ public class OrderController {
     private IOrderService orderService;
     @Autowired
     private OrderYaml orderYaml;
+
 //    @Value("${order.timeout}")
 //    private String orderTimeout;
 //    @Value("${order.auto-confirm}")
@@ -33,7 +35,8 @@ public class OrderController {
 
     @GetMapping("/config")
     public String getConfig() {
-        return "order.timeout=: " + orderYaml.getTimeout() + " order.auto-confirm=: " + orderYaml.getAutoConfirm();
+//        return "order.timeout=: " + orderTimeout + " order.auto-confirm=: " + orderAutofirm;
+        return "order.timeout=: " + orderYaml.getTimeout() + " order.auto-confirm=: " + orderYaml.getAutoConfirm()+" order.dbUrl=: " + orderYaml.getDbUrl();
     }
     @GetMapping("/create")
     public OrderDTO create(@RequestParam Integer userId, @RequestParam Integer productId) {
