@@ -5,6 +5,8 @@ import com.example.service.IProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.concurrent.TimeUnit;
+
 /**
  * <p>
  *  前端控制器
@@ -21,7 +23,7 @@ public class ProductController {
     private IProductService productService;
 
     @GetMapping("/{productId}")
-    public Product getProductsById(@PathVariable Integer productId) {
+    public Product getProductsById(@PathVariable Integer productId) throws InterruptedException {
         return productService.getProductsById(productId);
     }
 

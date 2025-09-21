@@ -1,5 +1,7 @@
 package com.example.service;
 
+import com.alibaba.csp.sentinel.annotation.SentinelResource;
+import com.alibaba.csp.sentinel.slots.block.BlockException;
 import com.example.entity.Order;
 import com.example.feign.ProductFeignClient;
 import com.example.feign.UserFeignClient;
@@ -43,6 +45,8 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, Order> implements
     private ProductFeignClient productFeignClient;
     @Autowired
     private UserFeignClient userFeignClient;
+
+    @SentinelResource(value = "creatOrder",blockHandler = "createOrderFallback")
     @Override
     public OrderDTO create(Integer userId, Integer productId) {
         Product product = productFeignClient.getProductDTOById(productId);
@@ -68,7 +72,22 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, Order> implements
         return orderDTO;
 
     }
-
+    //兜底回调
+    public OrderDTO createOrderFallback(Integer productId, Integer userId, BlockException e){
+        OrderDTO order = new OrderDTO();
+        order.setNickName("未知用户");
+        order.setPhone("未知手机号");
+        order.setGender("未知性别");
+        Product product = new Product();
+        product.setProductName("未知商品");
+        product.setPrice(new BigDecimal(0));
+        product.setId(productId);
+        product.setOrderId(0);
+        order.setProducts(List.of(product));
+        order.setTotalAmount(new BigDecimal(0));
+        order.setAddress("异常信息："+e.getClass());
+        return order;
+    }
     //远程调用获取商品信息
 //    public Product getProductFromRemote(Integer productId) {
 //        String url = "http://service-product/product/"+productId;

@@ -10,11 +10,13 @@
         <module name="service-order" />
         <module name="service-product" />
         <module name="service-user" />
+        <module name="gateway" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="gateway" options="-parameters" />
       <module name="model" options="-parameters" />
       <module name="service" options="" />
       <module name="service-order" options="-parameters" />

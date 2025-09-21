@@ -1,12 +1,13 @@
 package com.example.feign;
 
+import com.example.feign.fallback.ProductFeignClientFallback;
 import com.example.product.dto.ProductDTO;
 import com.example.product.entity.Product;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@FeignClient(value = "service-product")    //标明远程调用的服务名称
+@FeignClient(value = "service-product",fallback = ProductFeignClientFallback.class)    //标明远程调用的服务名称
 public interface ProductFeignClient {
 
     //mvc注解两套使用逻辑
